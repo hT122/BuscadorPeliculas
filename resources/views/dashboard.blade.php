@@ -1,73 +1,112 @@
-<x-app-layout>
-    <div class="min-h-screen bg-black text-white selection:bg-green-500 selection:text-black font-sans">
-        <div class="max-w-7xl mx-auto px-6 py-16">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMashup — Mi Colección</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
-            <!-- Encabezado -->
-            <div class="flex justify-between items-end mb-16">
-                <div>
-                    <h2 class="text-4xl font-semibold tracking-tighter text-white mb-2">
-                        Biblioteca
-                    </h2>
-                    <p class="text-gray-500 font-medium">Tus películas guardadas.</p>
-                </div>
-                <a href="{{ route('movies.search') }}" class="inline-flex items-center justify-center px-6 py-3 text-sm font-bold text-black transition-all duration-200 bg-white rounded-full hover:bg-green-500 hover:text-white">
-                    <span class="mr-2">+ Nueva Reseña</span>
-                </a>
+    <style>
+        body { background-color: #FDFDF1; color: #01311F; font-family: 'Space Grotesk', sans-serif; }
+        h1, h2, h3, h4, .nav-link {
+            font-family: 'Archivo Black', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            color: #01311F;
+        }
+        .apple-card-dash {
+            background: #01311F;
+            border-radius: 2.5rem;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .apple-card-dash:hover { transform: translateY(-10px); }
+    </style>
+</head>
+<body class="antialiased">
+
+    <nav class="border-b border-[#01311F]/10 bg-[#FDFDF1]/90 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="text-2xl font-black tracking-tighter">
+                CINE<span class="opacity-40">MASHUP</span>
+            </a>
+
+            <div class="flex items-center gap-8">
+                <span class="text-[10px] font-black uppercase tracking-widest opacity-40">Dashboard</span>
+                <form method="POST" action="{{ route('logout') }}" class="inline">
+                    @csrf
+                    <button type="submit" class="text-[#01311F] text-xs font-black uppercase tracking-widest hover:text-red-700 transition">
+                        Salir
+                    </button>
+                </form>
             </div>
+        </div>
+    </nav>
 
-            <!-- Grid de Películas -->
-            @if($myReviews->isEmpty())
-                <div class="flex flex-col items-center justify-center h-96 border border-dashed border-gray-800 rounded-3xl text-center">
-                    <div class="w-16 h-16 bg-gray-900 rounded-full flex items-center justify-center mb-4">
-                        <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-                    </div>
-                    <h3 class="text-xl font-medium text-white">Está muy vacío aquí</h3>
-                    <p class="text-gray-500 mt-2">Empieza a añadir películas a tu colección.</p>
-                </div>
-            @else
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-                    @foreach($myReviews as $review)
-                        <!-- Tarjeta Minimalista -->
-                        <div class="group flex flex-col bg-transparent">
-                            <!-- Imagen -->
-                            <div class="relative aspect-[16/9] rounded-2xl overflow-hidden mb-6 bg-gray-900">
-                                <img src="https://image.tmdb.org/t/p/w500{{ $review->poster_path }}"
-                                     alt="{{ $review->title }}"
-                                     class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700 ease-out">
+    <main class="max-w-7xl mx-auto px-6 py-12">
 
-                                <div class="absolute top-4 right-4 bg-black/80 backdrop-blur-md px-3 py-1 rounded-lg border border-white/10">
-                                    <span class="text-green-500 font-bold">{{ $review->rating }}</span><span class="text-gray-500 text-xs">/10</span>
-                                </div>
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+                <h1 class="text-5xl md:text-7xl font-black italic leading-none tracking-[-4px]">
+                    Mi <br> <span class="opacity-30">Colección.</span>
+                </h1>
+            </div>
+            <a href="{{ route('movies.search') }}" class="bg-[#01311F] text-[#FDFDF1] px-10 py-4 rounded-2xl font-black text-xs tracking-widest hover:scale-105 transition shadow-lg">
+                + BUSCAR MÁS
+            </a>
+        </div>
+
+        @if($myReviews->isEmpty())
+            <div class="text-center py-32 border-2 border-dashed border-[#01311F]/10 rounded-[3rem]">
+                <p class="text-[#01311F] opacity-20 text-3xl font-black italic">Tu lista está vacía.</p>
+            </div>
+        @else
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                @foreach($myReviews as $review)
+                    <div class="apple-card-dash shadow-2xl flex flex-col">
+                        @if($review->poster_path)
+                            <img src="https://image.tmdb.org/t/p/w500{{ $review->poster_path }}" class="w-full h-80 object-cover border-b border-[#FDFDF1]/10">
+                        @endif
+
+                        <div class="p-10 flex-grow flex flex-col">
+                            <h4 class="text-[#FDFDF1] text-2xl font-black mb-4 italic leading-none h-12 overflow-hidden">
+                                {{ $review->title }}
+                            </h4>
+
+                            <div class="flex gap-1 mb-6">
+                                @for($i=0; $i < $review->rating; $i++)
+                                    <span class="text-yellow-400 text-xs">★</span>
+                                @endfor
                             </div>
 
-                            <!-- Contenido -->
-                            <div class="flex-1 flex flex-col">
-                                <div class="flex justify-between items-start mb-2">
-                                    <h3 class="text-xl font-semibold text-white leading-tight group-hover:text-green-500 transition-colors">
-                                    {{ $review->title }}
-                                    </h3>
-                                    <span class="text-xs text-gray-600 font-mono mt-1">{{ $review->created_at->format('d M') }}</span>
-                                </div>
+                            <p class="text-[#FDFDF1] opacity-60 text-sm italic mb-10 leading-relaxed flex-grow">
+                                "{{ $review->comment }}"
+                            </p>
 
-                                <p class="text-gray-400 text-sm leading-relaxed line-clamp-3 mb-6">
-                                    "{{ $review->comment }}"
-                                </p>
+                            <div class="flex justify-between items-center pt-6 border-t border-[#FDFDF1]/10">
+                                <span class="text-[#FDFDF1] opacity-20 text-[9px] font-black uppercase tracking-[3px]">
+                                    {{ $review->created_at->format('d/m/Y') }}
+                                </span>
 
-                                <!-- Acciones -->
-                                <div class="mt-auto pt-4 border-t border-gray-900 flex justify-between items-center">
-                                    <form action="{{ route('reviews.destroy', $review) }}" method="POST">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-xs font-medium text-gray-600 hover:text-red-500 transition-colors">
-                                            Eliminar reseña
-                                        </button>
-                                    </form>
-                                </div>
+                                <form action="{{ route('reviews.destroy', $review->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-red-400 hover:text-red-200 text-[9px] font-black uppercase tracking-[2px] transition" onclick="return confirm('¿Eliminar?')">
+                                        ELIMINAR
+                                    </button>
+                                </form>
                             </div>
                         </div>
-                    @endforeach
-                </div>
-            @endif
-        </div>
-    </div>
-</x-app-layout>
+                    </div>
+                @endforeach
+            </div>
+        @endif
+    </main>
+
+    <footer class="py-20 text-center opacity-20">
+        <p class="text-[10px] font-black tracking-[5px] uppercase">CineMashup Collection — 2026</p>
+    </footer>
+
+</body>
+</html>
